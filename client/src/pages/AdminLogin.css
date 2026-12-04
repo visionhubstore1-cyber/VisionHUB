@@ -1,0 +1,175 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.admin-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: #f4f6f9;
+  font-family: Arial, sans-serif;
+}
+
+.admin-login-container {
+  width: 100%;
+  max-width: 460px;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+}
+
+.admin-login-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 35px;
+}
+
+.admin-login-brand h1 {
+  margin: 0;
+  color: #172554;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.admin-login-brand span {
+  padding: 5px 9px;
+  color: #ffffff;
+  background: #172554;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.admin-login-container h2 {
+  margin-bottom: 30px;
+  color: #1f2937;
+  font-size: 23px;
+  text-align: center;
+}
+
+.admin-form-group {
+  margin-bottom: 23px;
+}
+
+.admin-form-group label {
+  display: block;
+  margin-bottom: 9px;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-form-group input {
+  width: 100%;
+  height: 46px;
+  padding: 0 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+}
+
+.admin-form-group input:focus {
+  border-color: #2563eb;
+}
+
+.admin-password-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.admin-password-heading button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #2563eb;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Password input with Show/Hide button */
+
+.admin-password-input {
+  position: relative;
+  width: 100%;
+}
+
+.admin-password-input input {
+  width: 100%;
+  height: 46px;
+  padding: 0 65px 0 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+}
+
+.admin-password-input input:focus {
+  border-color: #2563eb;
+}
+
+.admin-password-input button {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  transform: translateY(-50%);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-remember {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 5px 0 25px;
+  color: #4b5563;
+  font-size: 12px;
+}
+
+.admin-remember input {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.admin-login-button {
+  width: 100%;
+  height: 47px;
+  border: none;
+  border-radius: 6px;
+  background: #172554;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admin-login-button:hover {
+  background: #1e40af;
+}
+
+@media (max-width: 480px) {
+  .admin-login-container {
+    padding: 28px 22px;
+  }
+
+  .admin-password-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

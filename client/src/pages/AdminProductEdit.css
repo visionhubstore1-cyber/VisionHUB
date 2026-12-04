@@ -1,0 +1,403 @@
+
+.admin-product-edit-page {
+    display: flex;
+    min-height: 100vh;
+    background: #f5f5f3;
+}
+
+.admin-product-edit-layout {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-product-edit-content {
+    padding: 30px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.admin-product-edit-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.admin-product-edit-heading h2 {
+    margin: 0 0 7px;
+    font-size: 25px;
+    color: #222;
+}
+
+.admin-product-edit-heading p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+.admin-product-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.admin-edit-section {
+    background: #fff;
+    padding: 25px;
+    border: 1px solid #e8e6e2;
+    border-radius: 10px;
+}
+
+.admin-edit-section h3 {
+    margin: 0 0 22px;
+    font-size: 18px;
+    color: #222;
+}
+
+.admin-edit-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.admin-edit-form-group:last-child {
+    margin-bottom: 0;
+}
+
+.admin-edit-form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.admin-edit-form-group input,
+.admin-edit-form-group textarea,
+.admin-edit-form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dcdcdc;
+    border-radius: 6px;
+    outline: none;
+    background: #fff;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.admin-edit-form-group input:focus,
+.admin-edit-form-group textarea:focus,
+.admin-edit-form-group select:focus {
+    border-color: #555;
+}
+
+.admin-edit-form-group textarea {
+    resize: vertical;
+}
+
+.admin-edit-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.admin-edit-image {
+    width: 145px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.admin-edit-image img {
+    width: 145px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 7px;
+    border: 1px solid #e2e2e2;
+}
+
+.admin-edit-image button {
+    border: none;
+    background: #fce8e8;
+    color: #c62828;
+    border-radius: 5px;
+    padding: 7px;
+    cursor: pointer;
+}
+
+.admin-edit-image span {
+    font-size: 12px;
+    color: #777;
+    text-align: center;
+}
+
+.admin-edit-image-count {
+    margin: 15px 0;
+    color: #777;
+    font-size: 13px;
+}
+
+.admin-edit-upload-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 17px;
+    background: #222;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    width: fit-content;
+}
+
+.admin-edit-upload-btn input {
+    display: none;
+}
+
+.admin-edit-section-heading,
+.admin-edit-variant-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.admin-edit-section-heading h3 {
+    margin-bottom: 20px;
+}
+
+.admin-edit-add-variant-btn {
+    background: #222;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.admin-edit-variant-card {
+    border: 1px solid #e4e4e4;
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.admin-edit-variant-heading {
+    margin-bottom: 18px;
+}
+
+.admin-edit-variant-heading h4 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.admin-edit-remove-variant {
+    background: #fce8e8;
+    color: #c62828;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.admin-edit-variant-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.admin-edit-variant-grid .admin-edit-form-group {
+    margin-bottom: 0;
+}
+
+.admin-edit-variant-status {
+    justify-content: center;
+}
+
+.admin-edit-variant-status label,
+.admin-edit-publish-toggle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    color: #333;
+}
+
+.admin-edit-variant-status input,
+.admin-edit-publish-toggle input {
+    width: 17px;
+    height: 17px;
+    accent-color: #222;
+}
+
+.admin-edit-publish-toggle {
+    cursor: pointer;
+}
+
+.admin-product-edit-error {
+    color: #c62828;
+    background: #fff0f0;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.admin-edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-bottom: 30px;
+}
+
+.admin-edit-save-btn,
+.admin-edit-cancel-btn {
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.admin-edit-save-btn {
+    background: #222;
+    color: #fff;
+}
+
+.admin-edit-save-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.admin-edit-cancel-btn {
+    background: #e9e9e9;
+    color: #333;
+}
+
+.admin-edit-crop-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.admin-edit-crop-container {
+    width: 100%;
+    max-width: 650px;
+    background: #fff;
+    padding: 22px;
+    border-radius: 10px;
+}
+
+.admin-edit-crop-container h3 {
+    margin: 0 0 18px;
+}
+
+.admin-edit-crop-area {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    background: #222;
+}
+
+.admin-edit-zoom {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.admin-edit-zoom input {
+    flex: 1;
+}
+
+.admin-edit-crop-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.admin-edit-crop-actions button {
+    border: none;
+    padding: 11px 17px;
+    border-radius: 6px;
+    background: #222;
+    color: #fff;
+    cursor: pointer;
+}
+
+.admin-edit-crop-actions button:first-child {
+    background: #e9e9e9;
+    color: #333;
+}
+
+@media (max-width: 768px) {
+    .admin-product-edit-content {
+        padding: 18px;
+    }
+
+    .admin-edit-section {
+        padding: 18px;
+    }
+
+    .admin-edit-variant-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .admin-edit-crop-area {
+        height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-edit-variant-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-product-edit-heading {
+        align-items: flex-start;
+    }
+
+    .admin-edit-actions {
+        flex-direction: column;
+    }
+
+    .admin-edit-actions button {
+        width: 100%;
+    }
+}
+
+
+.admin-primary-image-label {
+    display: inline-block;
+    background: #252525;
+    color: #ffffff;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.admin-set-primary-btn {
+    background: #ffffff;
+    color: #252525;
+    border: 1px solid #252525;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.admin-set-primary-btn:hover {
+    background: #252525;
+    color: #ffffff;
+}

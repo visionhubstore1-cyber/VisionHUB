@@ -1,0 +1,208 @@
+
+.page-not-found {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background-color: #f8f7f4;
+    padding: 0 30px;
+}
+
+/* User Navbar */
+.page-not-found .home-header {
+    position: relative;
+    z-index: 10;
+}
+
+/* Large faded 404 */
+.error-background {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(220px, 35vw, 480px);
+    font-weight: 800;
+    color: #000;
+    opacity: 0.06;
+    line-height: 1;
+    margin: 0;
+    z-index: 1;
+    user-select: none;
+}
+
+/* Main content */
+.page-not-found-content {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    text-align: center;
+    width: 90%;
+    max-width: 550px;
+}
+
+.page-not-found-content h2 {
+    font-size: 42px;
+    color: #202020;
+    margin-bottom: 15px;
+}
+
+.page-not-found-content p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.back-home-button {
+    display: inline-block;
+    padding: 13px 28px;
+    background-color: #202020;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.back-home-button:hover {
+    background-color: #444;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .error-background {
+        font-size: 55vw;
+    }
+
+    .page-not-found-content {
+        top: 55%;
+    }
+
+    .page-not-found-content h2 {
+        font-size: 30px;
+    }
+
+    .page-not-found-content p {
+        font-size: 14px;
+    }
+}
+
+/* Admin 404 page */
+.page-not-found-admin {
+    min-height: calc(100vh - 80px);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.page-not-found-admin .error-background {
+    top: 50%;
+    left: 50%;
+}
+
+.page-not-found-admin .page-not-found-content {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 90%;
+}
+
+.access-denied-page .error-background {
+    color: rgba(220, 38, 38, 0.08);
+}
+
+.access-denied-icon {
+    width: 65px;
+    height: 65px;
+    border: 3px solid #dc2626;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    color: #dc2626;
+    font-size: 42px;
+    font-weight: 700;
+}
+
+.access-denied-page .page-not-found-content h2 {
+    color: #dc2626;
+}
+
+.access-denied-page .back-home-button {
+    background: #dc2626;
+    color: #fff;
+}
+
+.access-denied-page .back-home-button:hover {
+    background: #b91c1c;
+}
+
+.access-denied-page {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #f8f7f4;
+    padding: 30px;
+}
+
+.access-denied-content {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+    z-index: 2;
+}
+
+.access-denied-page .error-background {
+    top: 50%;
+    left: 50%;
+    color: rgba(220, 38, 38, 0.08);
+}
+
+.access-denied-page .page-not-found-content {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+}
+
+.access-denied-icon {
+    width: 65px;
+    height: 65px;
+    border: 3px solid #dc2626;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #dc2626;
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.access-denied-page .page-not-found-content h2 {
+    color: #dc2626;
+}
+
+.access-denied-page .back-home-button {
+    background: #dc2626;
+    color: #fff;
+}
+
+.access-denied-page .back-home-button:hover {
+    background: #b91c1c;
+}
