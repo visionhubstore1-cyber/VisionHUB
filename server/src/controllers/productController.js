@@ -977,3 +977,67 @@ export const deleteProduct =async(req,res,next)=>{
         next(error)
     }
 }
+
+
+
+
+export const getAdminProductById = async (req, res, next) => {
+    try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({
+                message: 'invalid product ID'
+            });
+        }
+
+        const product = await Product.findOne({
+            _id: req.params.id,
+            isDeleted: false
+        });
+
+        if (!product) {
+            return res.status(404).json({
+                message: 'product not found'
+            });
+        }
+
+        const currentDate = new Date();
+
+        const applicableOffers = await Offer.find({
+            status: "Active",
+            startDate: { $lte: currentDate },
+            endDate: { $gte: currentDate },
+            $or: [
+                {
+                    offerType: "Product",
+                    products: product._id
+                },
+                {
+                    offerType: "Category",
+                    categories: product.categoryId
+                }
+            ]
+        }).lean();
+
+        const productData = product.toObject();
+
+        productData.variants = productData.variants.map(variant => {
+            const priceDetails = calculateOfferPrice(
+                variant.price,
+                applicableOffers
+            );
+
+            return {
+                ...variant,
+                ...priceDetails
+            };
+        });
+
+        return res.status(200).json({
+            success: true,
+            product: productData
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
