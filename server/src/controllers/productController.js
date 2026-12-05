@@ -292,10 +292,10 @@ export const getProducts = async (req, res, next) => {
         const minPrice = Number(req.query.minPrice);
         const maxPrice = Number(req.query.maxPrice);
 
-        const filter = { isDeleted: false }; 
+        const filter = { isDeleted: false ,}; 
 
         const isCustomer = !req.user || req.user.role === "user";
-        console.log("Logged in role:", req.user?.role || "Guest");
+      ;
 
         let sortOption = { createdAt: -1 };
 
@@ -978,9 +978,6 @@ export const deleteProduct =async(req,res,next)=>{
     }
 }
 
-
-
-
 export const getAdminProductById = async (req, res, next) => {
     try {
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
@@ -1035,6 +1032,211 @@ export const getAdminProductById = async (req, res, next) => {
         return res.status(200).json({
             success: true,
             product: productData
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const getAdminProducts = async (req, res, next) => {
+    try {
+        const page = Math.max(Number.parseInt(req.query.page, 10) || 1, 1);
+        const limit = Math.max(Number.parseInt(req.query.limit,10)|| 6,1)
+        console.log("Page:", page, "Limit:", limit);
+
+        const search = req.query.search?.trim() || '';
+        const sort = req.query.sort || 'latest';
+        const categoryId = req.query.categoryId || '';
+
+        const minPrice = Number(req.query.minPrice);
+        const maxPrice = Number(req.query.maxPrice);
+
+        const filter = { isDeleted: false }; 
+
+        let sortOption = { createdAt: -1 };
+
+        if (
+            req.query.minPrice !== undefined &&
+            (!Number.isFinite(minPrice) || minPrice < 0)
+        ) {
+            return res.status(400).json({
+                message: 'The minimum price is not valid'
+            });
+        }
+
+        if (
+            req.query.maxPrice !== undefined &&
+            (
+                !Number.isFinite(maxPrice) ||
+                maxPrice < 0 ||
+                (req.query.minPrice !== undefined && maxPrice < minPrice)
+            )
+        ) {
+            return res.status(400).json({
+                message: 'The maximum price is not valid'
+            });
+        }
+
+        if (categoryId && !mongoose.Types.ObjectId.isValid(categoryId)) {
+            return res.status(400).json({
+                message: 'The categoryId is not valid'
+            });
+        }
+
+        if (categoryId) {
+            filter.categoryId = categoryId;
+        }
+
+        const variantFilter = {};
+
+        if (req.query.minPrice !== undefined) {
+            variantFilter.price = {
+                ...variantFilter.price,
+                $gte: minPrice
+            };
+        }
+
+        if (req.query.maxPrice !== undefined) {
+            variantFilter.price = {
+                ...variantFilter.price,
+                $lte: maxPrice
+            };
+        }
+
+
+
+        if (Object.keys(variantFilter).length > 0) {
+            filter.variants = {
+                $elemMatch: variantFilter
+            };
+        }
+
+        if (sort === 'priceLow') {
+            sortOption = { 'variants.price': 1 };
+        }
+
+        if (sort === 'priceHigh') {
+            sortOption = { 'variants.price': -1 };
+        }
+
+        if (sort === 'oldest') {
+            sortOption = { createdAt: 1 };
+        }
+
+        if (sort === 'AtoZ') {
+            sortOption = { name: 1 };
+        }
+
+        if (sort === 'ZtoA') {
+            sortOption = { name: -1 };
+        }
+
+        const safeSearch = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+        if (search) {
+            filter.name = {
+                $regex: safeSearch,
+                $options: 'i'
+            };
+        }
+
+        const [products, totalProducts] = await Promise.all([
+            Product.find(filter)
+                .select('name description categoryId variants images isPublished')
+                .sort(sortOption)
+                .skip((page - 1) * limit)
+                .limit(limit)
+                .populate('categoryId', 'name')
+                .lean(),
+
+            Product.countDocuments(filter)
+        ]);
+
+
+        const productIds = products.map(product => product._id);
+
+        const categoryIds = [
+            ...new Set(
+                products
+                    .filter(product => product.categoryId)
+                    .map(product => product.categoryId._id.toString())
+            )
+        ];
+        let offers = [];
+
+        if (products.length > 0) {
+            offers = await Offer.find({
+                status: "Active",
+                startDate: { $lte: new Date() },
+                endDate: { $gte: new Date() },
+                $or: [
+                    {
+                        offerType: "Product",
+                        products: { $in: productIds }
+                    },
+                    {
+                        offerType: "Category",
+                        categories: { $in: categoryIds }
+                    }
+                ]
+            }).lean();
+
+
+        }        
+
+        const productsWithOffers = products.map(product => {
+            const applicableOffers = offers.filter(offer => {
+                const productMatch =
+                    offer.offerType === "Product" &&
+                    offer.products.some(
+                        id => id.toString() === product._id.toString()
+                    );
+
+            const categoryMatch =
+                product.categoryId &&
+                offer.offerType === "Category" &&
+                offer.categories.some(
+                    id => id.toString() === product.categoryId._id.toString()
+                );
+
+                return productMatch || categoryMatch;
+            });
+
+            return {
+                ...product,
+                applicableOffers
+            };
+        });        
+
+        const finalProducts = productsWithOffers.map(product => {
+            const updatedVariants = product.variants.map(variant => {
+                const priceDetails = calculateOfferPrice(
+                    variant.price,
+                    product.applicableOffers
+                );
+
+                return {
+                    ...variant,
+                    ...priceDetails
+                };
+            });
+
+            return {
+                ...product,
+                variants: updatedVariants
+            };
+        });       
+
+        res.status(200).json({
+            success: true,
+            products:finalProducts,
+            pagination: {
+                page,
+                limit,
+                totalProducts,
+                totalPages: Math.ceil(totalProducts / limit)
+            }
         });
 
     } catch (error) {

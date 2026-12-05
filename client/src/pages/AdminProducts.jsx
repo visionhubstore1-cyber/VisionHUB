@@ -158,7 +158,7 @@ function AdminProducts() {
                     }
 
                     const response = await fetch(
-                        `${API_URL}/products?${params.toString()}`,
+                        `${API_URL}/products/admin?${params.toString()}`,
                         {
                             method: "GET",
                             credentials: "include"
