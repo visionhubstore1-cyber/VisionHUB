@@ -33,9 +33,9 @@ import Wallet from "./pages/wallet.jsx";
 import OrderFailure from "./pages/OrderFailure";
 import AdminReviews from "./pages/AdminReviews.jsx";
 
-import UserLayout from "./components/UserLayout";
-import GuestRoute from "./components/GustRoute.jsx";
-import AdminGuestRoute from "./components/AdminGuestRoute";
+import UserLayout from "./components/UserLayout.jsx";
+import GuestRoute from "./components/GuestRoute.jsx";
+import AdminGuestRoute from "./components/AdminGuestRoute.jsx";
 
 import PageNotFound from "./pages/PageNotFound";
 
