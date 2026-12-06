@@ -1,7 +1,7 @@
 
 import { useNavigate, Link } from 'react-router';
 import { useState } from 'react';
-import './ProfileNav.css';
+import './profileNav.css';
 import { User, Package, Wallet } from 'lucide-react';
 import LogoutConfirmation from './LogoutConfirmation';
 
