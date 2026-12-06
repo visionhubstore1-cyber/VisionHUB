@@ -1,18 +1,20 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import Navbar from '../components/navbar.jsx';
 import cartContext from '../Context/cartContext';
 import authContext from '../Context/authContext';
 
-const renderNavbar = ({ user = null, cartCount = 0, wishlistCount = 0 } = {}) => {
-    const setWishlistCount = vi.fn();
-
+const renderNavbar = ({
+    user = null,
+    cartCount = 0,
+    wishlistCount = 0
+} = {}) => {
     render(
         <MemoryRouter>
             <cartContext.Provider
-                value={{ cartCount, wishlistCount, setWishlistCount }}
+                value={{ cartCount, wishlistCount }}
             >
                 <authContext.Provider value={{ user }}>
                     <Navbar />
@@ -20,8 +22,6 @@ const renderNavbar = ({ user = null, cartCount = 0, wishlistCount = 0 } = {}) =>
             </cartContext.Provider>
         </MemoryRouter>
     );
-
-    return { setWishlistCount };
 };
 
 beforeEach(() => {
@@ -35,11 +35,6 @@ afterEach(() => {
 
 describe('Navbar', () => {
     it('should render all navigation links', () => {
-        fetch.mockResolvedValue({
-            ok: true,
-            json: async () => ({ wishlist: { products: [] } }),
-        });
-
         renderNavbar();
 
         expect(screen.getByRole('link', { name: 'VisionHUB' })).toBeTruthy();
@@ -49,36 +44,32 @@ describe('Navbar', () => {
         expect(screen.getByRole('link', { name: /Cart/ })).toBeTruthy();
     });
 
-    it('should display cart and wishlist counts', () => {
-        fetch.mockResolvedValue({
-            ok: true,
-            json: async () => ({ wishlist: { products: [] } }),
+    it('should display cart and wishlist counts from context', () => {
+        renderNavbar({
+            cartCount: 3,
+            wishlistCount: 5
         });
-
-        renderNavbar({ cartCount: 3, wishlistCount: 5 });
 
         expect(screen.getByText('3')).toBeTruthy();
         expect(screen.getByText('5')).toBeTruthy();
     });
 
     it('should show Sign in and Sign up for guests', () => {
-        fetch.mockResolvedValue({
-            ok: true,
-            json: async () => ({ wishlist: { products: [] } }),
-        });
-
         renderNavbar();
 
         expect(screen.getByRole('link', { name: 'Sign in' })).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Sign up' })).toBeTruthy();
     });
 
-    it('should reset wishlist count when user is logged out', async () => {
-        const { setWishlistCount } = renderNavbar();
-
-        await waitFor(() => {
-            expect(setWishlistCount).toHaveBeenCalledWith(0);
+    it('should display zero wishlist count when logged out', () => {
+        renderNavbar({
+            wishlistCount: 0
         });
+
+        expect(
+                screen.getAllByText('0')
+            ).toHaveLength(2);
+        expect(fetch).not.toHaveBeenCalled();
     });
 
     it('should not fetch wishlist for guests', () => {
@@ -87,55 +78,29 @@ describe('Navbar', () => {
         expect(fetch).not.toHaveBeenCalled();
     });
 
-    it('should fetch wishlist count for logged-in users', async () => {
-        fetch.mockResolvedValue({
-            ok: true,
-            json: async () => ({
-                wishlist: {
-                    products: ['product1', 'product2', 'product3'],
-                },
-            }),
-        });
-
-        const { setWishlistCount } = renderNavbar({
+    it('should display the wishlist count provided by context for logged-in users', () => {
+        renderNavbar({
             user: { name: 'Shibi Suresh' },
+            wishlistCount: 3
         });
 
-        await waitFor(() => {
-            expect(setWishlistCount).toHaveBeenCalledWith(3);
-        });
-
-        expect(fetch).toHaveBeenCalledWith(
-            'http://localhost:5000/api/wishlist',
-            { credentials: 'include' }
-        );
+        expect(screen.getByText('3')).toBeTruthy();
+        expect(fetch).not.toHaveBeenCalled();
     });
 
-    it('should set wishlist count to zero when wishlist is empty', async () => {
-        fetch.mockResolvedValue({
-            ok: true,
-            json: async () => ({
-                wishlist: { products: [] },
-            }),
-        });
-
-        const { setWishlistCount } = renderNavbar({
+    it('should display zero when the wishlist count from context is zero', () => {
+        renderNavbar({
             user: { name: 'Shibi Suresh' },
+            wishlistCount: 0
         });
 
-        await waitFor(() => {
-            expect(setWishlistCount).toHaveBeenCalledWith(0);
-        });
+        expect(screen.getAllByText('0')).toHaveLength(2); 
+        expect(fetch).not.toHaveBeenCalled();
     });
 
     it('should display user name and profile initials', () => {
-        fetch.mockResolvedValue({
-            ok: true,
-            json: async () => ({ wishlist: { products: [] } }),
-        });
-
         renderNavbar({
-            user: { name: 'Shibi Suresh' },
+            user: { name: 'Shibi Suresh' }
         });
 
         expect(screen.getByText('Shibi Suresh')).toBeTruthy();
@@ -144,16 +109,11 @@ describe('Navbar', () => {
     });
 
     it('should display profile image when available', () => {
-        fetch.mockResolvedValue({
-            ok: true,
-            json: async () => ({ wishlist: { products: [] } }),
-        });
-
         renderNavbar({
             user: {
                 name: 'Shibi Suresh',
-                profileImage: '/uploads/profile.webp',
-            },
+                profileImage: '/uploads/profile.webp'
+            }
         });
 
         expect(
@@ -161,17 +121,11 @@ describe('Navbar', () => {
         ).toBeTruthy();
     });
 
-    it('should handle wishlist API network error', async () => {
-        vi.spyOn(console, 'log').mockImplementation(() => {});
-        fetch.mockRejectedValue(new Error('Network error'));
-
+    it('should not fetch wishlist or handle wishlist API errors in Navbar', () => {
         renderNavbar({
-            user: { name: 'Shibi Suresh' },
+            user: { name: 'Shibi Suresh' }
         });
 
-        await waitFor(() => {
-            expect(fetch).toHaveBeenCalledTimes(1);
-        });
+        expect(fetch).not.toHaveBeenCalled();
     });
 });
-

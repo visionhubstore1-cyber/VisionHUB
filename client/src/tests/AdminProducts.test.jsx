@@ -111,7 +111,7 @@ describe("AdminProducts", () => {
                     );
                 }
 
-                if (url.includes("/products?")) {
+                if (url.includes("/products/admin?")) {
                     return Promise.resolve(
                         createResponse({
                             products: [mockProduct],
@@ -164,7 +164,7 @@ describe("AdminProducts", () => {
         ).toBeTruthy();
 
         expect(fetch).toHaveBeenCalledWith(
-            expect.stringContaining("/api/products?"),
+            expect.stringContaining("/api/products/admin?"),
             expect.objectContaining({
                 method: "GET",
                 credentials: "include"
@@ -509,7 +509,7 @@ describe("AdminProducts", () => {
                 );
             }
 
-            if (url.includes("/products?")) {
+            if (url.includes("/products/admin?")) {
                 return Promise.resolve(
                     createResponse({
                         products: [mockProduct],
