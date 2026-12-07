@@ -359,6 +359,7 @@ export const getCurrentUser = (req, res) => {
       dateOfBirth: user.dateOfBirth,
       gender: user.gender,
       role: user.role,
+      googleId:user.googleId,
       profileImage: user.profileImage,
       addresses: user.addresses,
     },
