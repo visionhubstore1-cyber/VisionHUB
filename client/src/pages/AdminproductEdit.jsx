@@ -93,6 +93,10 @@ function AdminProductEdit() {
     const [zoom, setZoom] = useState(1);
     const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
 
+    const [showVariantDeleteModal, setShowVariantDeleteModal] = useState(false);
+    const [deleteVariantIndex, setDeleteVariantIndex] = useState(null);
+    
+
     useEffect(() => {
         const fetchProduct = async () => {
             try {
@@ -285,6 +289,12 @@ function AdminProductEdit() {
             previous.filter((_, i) => i !== index)
         );
     };
+
+    const handleDeleteVariant = () => {
+        removeVariant(deleteVariantIndex);
+        setShowVariantDeleteModal(false);
+        setDeleteVariantIndex(null);
+    };  
 
     const handleSubmit = async (event) => {
         event.preventDefault();
@@ -620,11 +630,13 @@ function AdminProductEdit() {
                                 >
                                     <div className="admin-edit-variant-heading">
                                         <h4>Variant {index + 1}</h4>
-
                                         <button
                                             type="button"
                                             className="admin-edit-remove-variant"
-                                            onClick={() => removeVariant(index)}
+                                            onClick={() => {
+                                                setDeleteVariantIndex(index);
+                                                setShowVariantDeleteModal(true);
+                                            }}
                                         >
                                             Delete
                                         </button>
@@ -833,6 +845,39 @@ function AdminProductEdit() {
                     </div>
                 </div>
             )}
+                {showVariantDeleteModal && (
+                    <div className="variant-modal-overlay">
+                        <div className="variant-delete-modal">
+                            <div className="variant-delete-icon">!</div>
+
+                            <h2>Delete Variant?</h2>
+
+                            <p>
+                                Are you sure you want to delete this variant?
+                                This action cannot be undone.
+                            </p>
+
+                            <div className="variant-form-actions">
+                                <button
+                                    type="button"
+                                    onClick={handleDeleteVariant}
+                                >
+                                    Yes, Delete
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setShowVariantDeleteModal(false);
+                                        setDeleteVariantIndex(null);
+                                    }}
+                                >
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                )}            
         </div>
     );
 }

@@ -16,7 +16,7 @@ function Footer() {
 
         <div className="footer-links">
           <h3>Quick Links</h3>
-          <Link to="/home">Home</Link>
+          <Link to="/">Home</Link>
           <Link to="/products">Products</Link>
           <Link to="/wishlist">Wishlist</Link>
           <Link to="/cart">Cart</Link>

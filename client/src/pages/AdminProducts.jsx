@@ -61,6 +61,8 @@ function AdminProducts() {
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const [previewUrls, setPreviewUrls] = useState([]);
     const [validationErrors, setValidationErrors] = useState({});
+    const [showDeleteModal, setShowDeleteModal] = useState(false);
+    const [deleteProductId, setDeleteProductId] = useState('');
 
     const handleClearFilters = () => {
         setSearchInput("");
@@ -582,16 +584,10 @@ function AdminProducts() {
         };
 
 
-    const handleDeleteProduct = async (productId) => {
-        const confirmDelete = window.confirm(
-            "Are you sure you want to delete this product?"
-        );
-
-        if (!confirmDelete) return;
-
+    const handleDeleteProduct = async () => {
         try {
             const response = await fetch(
-                `${API_URL}/products/${productId}`,
+                `${API_URL}/products/${deleteProductId}`,
                 {
                     method: "DELETE",
                     credentials: "include"
@@ -603,6 +599,10 @@ function AdminProducts() {
             if (!response.ok) {
                 throw new Error(data.message || "Failed to delete product");
             }
+
+            setShowDeleteModal(false);
+            setDeleteProductId('');
+
             if (products.length === 1 && page > 1) {
                 handlePageChange(page - 1);
             } else {
@@ -1209,7 +1209,10 @@ function AdminProducts() {
                                                             <button
                                                                 type="button"
                                                                 className="admin-product-delete"
-                                                                onClick={() => handleDeleteProduct(product._id)}
+                                                                onClick={()=>{
+                                                                    setDeleteProductId(product._id);
+                                                                    setShowDeleteModal(true)
+                                                                }}
                                                             >
                                                                 Delete
                                                             </button>
@@ -1249,6 +1252,38 @@ function AdminProducts() {
                             </div>
                         )}
                     </section>
+
+                    {showDeleteModal && (
+                        <div className="category-modal-overlay">
+                            <div className="category-delete-modal">
+                                <div className="category-delete-icon">!</div>
+                                <h2>Delete Product?</h2>
+                                <p>
+                                    Are you sure you want to delete this product?
+                                    This action cannot be undone.
+                                </p>
+
+                                <div className="category-form-actions">
+                                    <button
+                                        type="button"
+                                        onClick={handleDeleteProduct}
+                                    >
+                                        Yes, Delete
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setShowDeleteModal(false);
+                                            setDeleteProductId('');
+                                        }}
+                                    >
+                                        Cancel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    )}                  
                 </main>
             </div>
         </div>

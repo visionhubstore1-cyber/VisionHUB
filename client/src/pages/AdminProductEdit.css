@@ -401,3 +401,80 @@
     background: #252525;
     color: #ffffff;
 }
+
+
+.variant-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+.variant-delete-modal {
+    width: 100%;
+    max-width: 400px;
+    padding: 30px;
+    background: #fff;
+    border-radius: 10px;
+    text-align: center;
+    box-sizing: border-box;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.variant-delete-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: #fceeee;
+    color: #dc3545;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.variant-delete-modal h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    color: #222;
+}
+
+.variant-delete-modal p {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.variant-delete-modal .variant-form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.variant-delete-modal .variant-form-actions button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.variant-delete-modal .variant-form-actions button:first-child {
+    background: #dc3545;
+    color: #fff;
+}
+
+.variant-delete-modal .variant-form-actions button:last-child {
+    background: #e5e7eb;
+    color: #374151;
+}

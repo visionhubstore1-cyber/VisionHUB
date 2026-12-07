@@ -97,7 +97,7 @@ function VerifyOtpPage() {
         throw new Error(result.message || 'OTP verification failed.');
       }
 
-      navigate('/home');
+      navigate('/');
     } catch (error) {
       setError(error.message || 'OTP verification failed.');
     } finally {

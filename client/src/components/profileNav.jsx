@@ -48,7 +48,7 @@ function ProfileNav({ user, activeItem = 'Personal Information', onLogout }) {
       </nav>
 
       <div className="profile-sidebar-actions">
-        <Link to="/home" className="profile-home-button">
+        <Link to="/" className="profile-home-button">
           Go to Home
         </Link>
 

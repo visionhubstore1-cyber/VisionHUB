@@ -56,7 +56,7 @@ function PageNotFound() {
                     doesn't exist or may have been moved.
                 </p>
 
-                <Link to="/home" className="back-home-button">
+                <Link to="/" className="back-home-button">
                     Back to Home
                 </Link>
             </div>

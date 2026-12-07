@@ -34,7 +34,7 @@ function PasswordResetSuccess() {
         </Link>
 
         <Link
-          to="/home"
+          to="/"
           className="password-success-home"
         >
           Go to Homepage

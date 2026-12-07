@@ -53,7 +53,7 @@ function LoginPage() {
         }
 
         await refreshUser();
-        navigate('/home');
+        navigate('/');
       } catch (error) {
         setError(error.message || 'Google sign-in failed.');
       }
@@ -146,7 +146,7 @@ function LoginPage() {
       }
 
       await refreshUser();
-      navigate('/home');
+      navigate('/');
     } catch (error) {
       setError(error.message || 'Login failed. Please try again.');
     } finally {

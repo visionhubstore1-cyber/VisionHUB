@@ -61,7 +61,7 @@ return (
       <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/password-reset-success" element={<PasswordResetSuccess />} />
 
-      <Route path="/home" element={<Home />} />
+      <Route path="/" element={<Home />} />
       <Route path="/products" element={<Product />} />
       <Route path="/product/:id" element={<ProductDetails />} />
       <Route path="/cart" element={<Cart />} />

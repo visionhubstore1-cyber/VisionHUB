@@ -57,7 +57,7 @@ function RegisterPage() {
           throw new Error(result.message || 'Google sign-in failed.');
         }
 
-        navigate('/home');
+        navigate('/');
       } catch (error) {
         setError(error.message || 'Google sign-in failed.');
       }

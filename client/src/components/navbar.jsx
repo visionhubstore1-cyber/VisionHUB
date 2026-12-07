@@ -20,7 +20,7 @@ function Navbar() {
 
     return (
         <header className="home-header">
-            <Link className="home-brand" to="/home">
+            <Link className="home-brand" to="/">
                 VisionHUB
             </Link>
 
