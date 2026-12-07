@@ -621,7 +621,7 @@ function Profile() {
                 </button>
               </div>
             </div>
-
+          {!user?.googleId &&(
             <div className="profile-password-section">
               <h2>Change Password</h2>
 
@@ -729,6 +729,7 @@ function Profile() {
                 </button>
               </div>
             </div>
+         )}  
 
             <div className="profile-address-section">
               <div className="profile-card-heading">
