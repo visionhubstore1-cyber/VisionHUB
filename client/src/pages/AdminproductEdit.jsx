@@ -6,7 +6,7 @@ import AdminHeader from "../components/AdminHeader";
 import AdminNavbar from "../components/AdminNavbar";
 import "./AdminProductEdit.css";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "/api";
 
 const emptyVariant = {
     size: "",

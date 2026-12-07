@@ -58,7 +58,7 @@ function OrderSuccess() {
                 setInvoiceMessage("");
 
                 const response = await fetch(
-                    `http://localhost:5000/api/invoices/${order._id}`,
+                    `/api/invoices/${order._id}`,
                     {
                         method: "GET",
                         credentials: "include"

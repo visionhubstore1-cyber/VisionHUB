@@ -47,7 +47,7 @@ function OrderFailure() {
             }
 
             const razorpayResponse = await fetch(
-                "http://localhost:5000/api/payments/create-order",
+                "/api/payments/create-order",
                 {
                     method: "POST",
                     headers: {
@@ -80,7 +80,7 @@ function OrderFailure() {
                 handler: async (paymentResponse) => {
                     try {
                         const verifyResponse = await fetch(
-                            "http://localhost:5000/api/payments/verify",
+                            "/api/payments/verify",
                             {
                                 method: "POST",
                                 headers: {

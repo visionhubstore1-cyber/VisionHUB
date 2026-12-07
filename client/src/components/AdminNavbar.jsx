@@ -12,7 +12,7 @@ function AdminNavbar() {
   const handleLogout = async () => {
     try {
       const response = await fetch(
-        'http://localhost:5000/api/auth/admin/logout',
+        '/api/auth/admin/logout',
         {
           method: 'POST',
           credentials: 'include',

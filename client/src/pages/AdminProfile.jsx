@@ -20,7 +20,7 @@ function AdminProfile() {
     const fetchAdminProfile = async () => {
       try {
         const response = await fetch(
-          'http://localhost:5000/api/admin/profile',
+          '/api/admin/profile',
           {
             credentials: 'include',
           }
@@ -89,7 +89,7 @@ function AdminProfile() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/admin/profile',
+        '/api/admin/profile',
         {
           method: 'PUT',
           credentials: 'include',
@@ -123,7 +123,7 @@ function AdminProfile() {
         formData.append('profileImage', selectedImage);
 
         const imageResponse = await fetch(
-          'http://localhost:5000/api/admin/profile/image',
+          '/api/admin/profile/image',
           {
             method: 'PUT',
             credentials: 'include',

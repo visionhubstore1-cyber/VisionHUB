@@ -60,7 +60,7 @@ function AdminOrderDetails() {
                 setError("");
 
                 const response = await fetch(
-                    `http://localhost:5000/api/orders/admin/orders/${id}`,
+                    `/api/orders/admin/orders/${id}`,
                     {
                         method: "GET",
                         credentials: "include"
@@ -166,7 +166,7 @@ function AdminOrderDetails() {
             setStatusUpdateError("");
 
             const response = await fetch(
-                `http://localhost:5000/api/orders/admin/orders/${id}/status`,
+                `/api/orders/admin/orders/${id}/status`,
                 {
                     method: "PUT",
                     headers: {
@@ -207,7 +207,7 @@ function AdminOrderDetails() {
             setSelectedReturnItem(itemId);
 
             const response = await fetch(
-                `http://localhost:5000/api/orders/admin/returns/${id}/returnStatus`,
+                `/api/orders/admin/returns/${id}/returnStatus`,
                 {
                     method: "PUT",
                     headers: {

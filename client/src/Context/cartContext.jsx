@@ -13,7 +13,7 @@ function CartProvider({ children }) {
 
     const fetchCart = async () => {
         try {
-            const response = await fetch("http://localhost:5000/api/cart", {
+            const response = await fetch("/api/cart", {
                 credentials: "include"
             });
 
@@ -29,7 +29,7 @@ function CartProvider({ children }) {
 
     const fetchWishlist = async () => {
         try {
-            const response = await fetch("http://localhost:5000/api/wishlist", {
+            const response = await fetch("/api/wishlist", {
                 credentials: "include"
             });
 
@@ -47,7 +47,7 @@ function CartProvider({ children }) {
 
     const addToWishlist = async (productId) => {
         try {
-            const response = await fetch("http://localhost:5000/api/wishlist/add", {
+            const response = await fetch("/api/wishlist/add", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -71,7 +71,7 @@ function CartProvider({ children }) {
 
     const removeFromWishlist = async (productId) => {
         try {
-            const response = await fetch("http://localhost:5000/api/wishlist/remove", {
+            const response = await fetch("/api/wishlist/remove", {
                 method: "DELETE",
                 headers: {
                     "Content-Type": "application/json"

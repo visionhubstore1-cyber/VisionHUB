@@ -5,7 +5,7 @@ import AdminHeader from "../components/AdminHeader";
 import AdminNavbar from "../components/AdminNavbar";
 import "./AdminOrders.css";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "/api";
 
 function AdminOrders() {
     const navigate = useNavigate();

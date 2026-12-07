@@ -37,7 +37,7 @@ function OrderDetails() {
                 setError("");
 
                 const response = await fetch(
-                    `http://localhost:5000/api/orders/my-orders/${id}`,
+                    `/api/orders/my-orders/${id}`,
                     { method: "GET", credentials: "include" }
                 );
 
@@ -66,7 +66,7 @@ function OrderDetails() {
             setInvoiceMessage("");
 
             const response = await fetch(
-                `http://localhost:5000/api/invoices/${order._id}`,
+                `/api/invoices/${order._id}`,
                 { method: "GET", credentials: "include" }
             );
 
@@ -106,7 +106,7 @@ function OrderDetails() {
                 setCancelMessage("");
 
                 const response = await fetch(
-                    `http://localhost:5000/api/orders/my-orders/${id}/cancel`,
+                    `/api/orders/my-orders/${id}/cancel`,
                     {
                         method: "PUT",
                         headers: { "Content-Type": "application/json" },
@@ -156,7 +156,7 @@ function OrderDetails() {
                     setReturnMessage("");
 
                     const response = await fetch(
-                        `http://localhost:5000/api/orders/my-orders/${id}/return`,
+                        `/api/orders/my-orders/${id}/return`,
                         {
                             method: "PUT",
                             headers: { "Content-Type": "application/json" },

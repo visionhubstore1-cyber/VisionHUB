@@ -82,7 +82,7 @@ function VerifyResetOtp() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/auth/verify-reset-otp',
+        '/api/auth/verify-reset-otp',
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -123,7 +123,7 @@ function VerifyResetOtp() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/auth/resend-reset-otp',
+        '/api/auth/resend-reset-otp',
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },

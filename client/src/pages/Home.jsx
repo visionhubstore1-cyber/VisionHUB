@@ -21,7 +21,7 @@ function HomePage() {
         params.append("limit", "4");
 
         const response = await fetch(
-          `http://localhost:5000/api/products?${params.toString()}`,
+          `/api/products?${params.toString()}`,
           {
             credentials: "include"
           }
@@ -44,7 +44,7 @@ function HomePage() {
     const fetchCategories = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/category"
+          "/api/category"
         );
 
         const data = await response.json();

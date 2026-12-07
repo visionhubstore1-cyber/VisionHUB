@@ -72,7 +72,7 @@ function ProductDetails() {
             setReviewLoading(true);
 
             const response = await fetch(
-                `http://localhost:5000/api/reviews/product/${id}?page=${reviewPage}`
+                `/api/reviews/product/${id}?page=${reviewPage}`
             );
 
             const data = await response.json();
@@ -128,8 +128,8 @@ function ProductDetails() {
 
             const response = await fetch(
                 isEditing
-                    ? `http://localhost:5000/api/reviews/${myReview._id}`
-                    : "http://localhost:5000/api/reviews",
+                    ? `/api/reviews/${myReview._id}`
+                    : "/api/reviews",
                 {
                     method: isEditing ? "PUT" : "POST",
                     headers: {
@@ -190,7 +190,7 @@ function ProductDetails() {
                 setReviewEligibilityLoading(true);
 
                 const response = await fetch(
-                    `http://localhost:5000/api/reviews/product/${id}/my-review`,
+                    `/api/reviews/product/${id}/my-review`,
                     {
                         credentials: "include"
                     }
@@ -226,7 +226,7 @@ function ProductDetails() {
                 setError("");
 
                 const response = await fetch(
-                    `http://localhost:5000/api/products/${id}`,
+                    `/api/products/${id}`,
                     {
                         credentials: "include"
                     }
@@ -275,7 +275,7 @@ function ProductDetails() {
 
             try {
                 const response = await fetch(
-                    `http://localhost:5000/api/products?categoryId=${categoryId}&limit=5`,
+                    `/api/products?categoryId=${categoryId}&limit=5`,
                     {
                         credentials: "include"
                     }
@@ -366,7 +366,7 @@ function ProductDetails() {
             setIsAddingToCart(true);
 
             const response = await fetch(
-                "http://localhost:5000/api/cart/add",
+                "/api/cart/add",
                 {
                     method: "POST",
                     headers: {
@@ -392,7 +392,7 @@ function ProductDetails() {
             setCartCount(prev => prev + quantity);
 
             const cartResponse = await fetch(
-                "http://localhost:5000/api/cart",
+                "/api/cart",
                 {
                     credentials: "include"
                 }

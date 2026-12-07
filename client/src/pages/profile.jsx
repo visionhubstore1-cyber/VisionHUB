@@ -116,7 +116,7 @@ function Profile() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/auth/change-password',
+        '/api/auth/change-password',
         {
           method: 'PUT',
           credentials: 'include',
@@ -198,7 +198,7 @@ function Profile() {
       setEmailLoading(true);
 
       const response = await fetch(
-        'http://localhost:5000/api/auth/change-email/request',
+        '/api/auth/change-email/request',
         {
           method: 'POST',
           credentials: 'include',
@@ -249,7 +249,7 @@ function Profile() {
       setEmailLoading(true);
 
       const response = await fetch(
-        'http://localhost:5000/api/auth/change-email/verify',
+        '/api/auth/change-email/verify',
         {
           method: 'POST',
           credentials: 'include',
@@ -374,7 +374,7 @@ function Profile() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/auth/profile',
+        '/api/auth/profile',
         {
           method: 'PUT',
           credentials: 'include',
@@ -429,7 +429,7 @@ function Profile() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/addresses/${addressId}`,
+        `/api/addresses/${addressId}`,
         {
           method: 'DELETE',
           credentials: 'include',

@@ -82,7 +82,7 @@ function VerifyOtpPage() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/auth/verify-otp',
+        '/api/auth/verify-otp',
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -118,7 +118,7 @@ function VerifyOtpPage() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/auth/resend-otp',
+        '/api/auth/resend-otp',
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },

@@ -5,7 +5,7 @@ import AdminNavbar from '../components/AdminNavbar';
 import AdminHeader from '../components/AdminHeader';
 import './AdminDashboard.css';
 
-const API_URL = 'http://localhost:5000/api/admin';
+const API_URL = '/api/admin';
 
 const formatCurrency = (amount) =>
   new Intl.NumberFormat('en-IN', {

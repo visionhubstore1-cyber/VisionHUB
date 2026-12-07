@@ -11,7 +11,7 @@ function AuthProvider({children}){
         setloading(true);
          try{
         const response= await fetch(
-            'http://localhost:5000/api/auth/me',
+            '/api/auth/me',
             {
                 method:"GET",
                 credentials:"include"
@@ -38,7 +38,7 @@ function AuthProvider({children}){
     const logoutUser = async()=>{
         try{
         const response=await fetch(
-            'http://localhost:5000/api/auth/logout',
+            '/api/auth/logout',
             {
                 method:"POST",
                 credentials:'include'

@@ -25,7 +25,7 @@ function Wallet() {
                 setError("");
 
                 const response = await fetch(
-                    "http://localhost:5000/api/wallet",
+                    "/api/wallet",
                     {
                         method: "GET",
                         credentials: "include"

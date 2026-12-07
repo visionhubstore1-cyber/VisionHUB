@@ -12,7 +12,7 @@ function AdminHeader() {
     const fetchAdminProfile = async () => {
       try {
         const response = await fetch(
-          'http://localhost:5000/api/admin/profile',
+          '/api/admin/profile',
           {
             credentials: 'include',
           }

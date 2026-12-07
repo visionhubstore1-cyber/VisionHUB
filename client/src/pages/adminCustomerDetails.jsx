@@ -53,7 +53,7 @@ function AdminCustomerDetails() {
 
   try {
     const response = await fetch(
-      `http://localhost:5000/api/admin/users/${customer._id}/block`,
+      `/api/admin/users/${customer._id}/block`,
       {
         method: 'PATCH',
         credentials: 'include',

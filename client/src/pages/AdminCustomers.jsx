@@ -25,7 +25,7 @@ function AdminCustomers() {
 
       try {
         const response = await fetch(
-          `http://localhost:5000/api/admin/users?page=${page}&search=${encodeURIComponent(search)}`,
+          `/api/admin/users?page=${page}&search=${encodeURIComponent(search)}`,
           {
             method: 'GET',
             credentials: 'include',

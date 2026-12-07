@@ -50,7 +50,7 @@ function AdminCoupon() {
             setError('');
 
             const response = await fetch(
-                'http://localhost:5000/api/coupon',
+                '/api/coupon',
                 {
                     credentials: 'include'
                 }
@@ -118,7 +118,7 @@ function AdminCoupon() {
             setError('');
 
             const response = await fetch(
-                'http://localhost:5000/api/coupon',
+                '/api/coupon',
                 {
                     method: 'POST',
                     credentials: 'include',
@@ -163,7 +163,7 @@ function AdminCoupon() {
                 setError('');
 
                 const response = await fetch(
-                    `http://localhost:5000/api/coupon/${deleteCouponId}`,
+                    `/api/coupon/${deleteCouponId}`,
                     {
                         method: 'DELETE',
                         credentials: 'include'
@@ -222,7 +222,7 @@ function AdminCoupon() {
             setError('');
 
             const response = await fetch(
-                `http://localhost:5000/api/coupon/${editingCouponId}`,
+                `/api/coupon/${editingCouponId}`,
                 {
                     method: 'PUT',
                     credentials: 'include',

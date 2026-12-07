@@ -19,7 +19,7 @@ function AdminReviews() {
             setError("");
 
             const response = await fetch(
-                "http://localhost:5000/api/reviews/admin",
+                "/api/reviews/admin",
                 {
                     credentials: "include"
                 }
@@ -51,7 +51,7 @@ function AdminReviews() {
             setActionError("");
 
             const response = await fetch(
-                `http://localhost:5000/api/reviews/admin/${reviewId}/status`,
+                `/api/reviews/admin/${reviewId}/status`,
                 {
                     method: "PATCH",
                     headers: {
@@ -92,7 +92,7 @@ function AdminReviews() {
             setActionError("");
 
             const response = await fetch(
-                `http://localhost:5000/api/reviews/admin/${reviewId}`,
+                `/api/reviews/admin/${reviewId}`,
                 {
                     method: "DELETE",
                     credentials: "include"

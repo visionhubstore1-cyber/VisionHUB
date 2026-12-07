@@ -19,7 +19,7 @@ function Cart() {
 
     const fetchCart = async () => {
         try {
-            const response = await fetch("http://localhost:5000/api/cart", {
+            const response = await fetch("/api/cart", {
                 credentials: "include"
             });
 
@@ -56,7 +56,7 @@ function Cart() {
 
     const updateQuantity = async (productId, variantId, quantity) => {
         try {
-            const response = await fetch("http://localhost:5000/api/cart/update", {
+            const response = await fetch("/api/cart/update", {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json"
@@ -93,7 +93,7 @@ function Cart() {
 
     const removeItem = async (productId, variantId) => {
         try {
-            const response = await fetch("http://localhost:5000/api/cart/remove", {
+            const response = await fetch("/api/cart/remove", {
                 method: "DELETE",
                 headers: {
                     "Content-Type": "application/json"

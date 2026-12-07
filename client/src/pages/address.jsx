@@ -39,7 +39,7 @@ function Address() {
     const fetchCurrentUser = async () => {
       try {
         const response = await fetch(
-          'http://localhost:5000/api/auth/me',
+          '/api/auth/me',
           {
             method: 'GET',
             credentials: 'include',
@@ -88,8 +88,8 @@ function Address() {
 
       try {
         const url = isEditing
-          ? `http://localhost:5000/api/addresses/${address._id}`
-          : 'http://localhost:5000/api/addresses';
+          ? `/api/addresses/${address._id}`
+          : '/api/addresses';
 
         const response = await fetch(url, {
           method: isEditing ? 'PUT' : 'POST',

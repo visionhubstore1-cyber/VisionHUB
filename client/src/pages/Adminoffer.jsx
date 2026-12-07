@@ -4,7 +4,7 @@ import AdminNavbar from "../components/AdminNavbar";
 import AdminHeader from "../components/AdminHeader";
 import "./Adminoffer.css";
 
-const API = "http://localhost:5000/api";
+const API = "/api";
 
 const getItemName = (item) =>
     item?.name || item?.productName || item?.title || "Unnamed";

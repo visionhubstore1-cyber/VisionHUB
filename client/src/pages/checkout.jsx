@@ -198,7 +198,7 @@ function Checkout() {
 
     const fetchCart = async () => {
         try {
-            const response = await fetch("http://localhost:5000/api/cart", {
+            const response = await fetch("/api/cart", {
                 credentials: "include"
             });
 
@@ -223,7 +223,7 @@ function Checkout() {
     const fetchBuyNowProduct = async (details) => {
         try {
             const response = await fetch(
-                `http://localhost:5000/api/products/${details.productId}`,
+                `/api/products/${details.productId}`,
                 { credentials: "include" }
             );
 
@@ -309,7 +309,7 @@ function Checkout() {
                 setAddressSaving(true);
                 setAddressError("");
 
-                const response = await fetch("http://localhost:5000/api/addresses", {
+                const response = await fetch("/api/addresses", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     credentials: "include",
@@ -378,7 +378,7 @@ function Checkout() {
             showCheckoutMessage("");
 
             const response = await fetch(
-                "http://localhost:5000/api/coupon/validate",
+                "/api/coupon/validate",
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -424,7 +424,7 @@ function Checkout() {
             setAvailableCouponsLoading(true);
 
             const response = await fetch(
-                `http://localhost:5000/api/coupon/available?subtotal=${subtotal}`,
+                `/api/coupon/available?subtotal=${subtotal}`,
                 { credentials: "include" }
             );
 
@@ -476,7 +476,7 @@ function Checkout() {
             setLoading(true);
             showCheckoutMessage("");
 
-            const response = await fetch("http://localhost:5000/api/orders/create", {
+            const response = await fetch("/api/orders/create", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",
@@ -518,7 +518,7 @@ function Checkout() {
             }
 
             const razorpayResponse = await fetch(
-                "http://localhost:5000/api/payments/create-order",
+                "/api/payments/create-order",
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -545,7 +545,7 @@ function Checkout() {
                 handler: async (paymentResponse) => {
                     try {
                         const verifyResponse = await fetch(
-                            "http://localhost:5000/api/payments/verify",
+                            "/api/payments/verify",
                             {
                                 method: "POST",
                                 headers: { "Content-Type": "application/json" },

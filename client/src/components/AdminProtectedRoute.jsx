@@ -10,7 +10,7 @@ const AdminProtectedRoute = () => {
         const checkAdmin = async () => {
             try {
                 const response = await fetch(
-                    "http://localhost:5000/api/auth/admin/me",
+                    "/api/auth/admin/me",
                     {
                         method: "GET",
                         credentials: "include",

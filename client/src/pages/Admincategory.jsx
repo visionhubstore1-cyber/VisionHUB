@@ -51,7 +51,7 @@ function AdminCategory() {
             setError('');
 
             const response = await fetch(
-                'http://localhost:5000/api/category',
+                '/api/category',
                 {
                     credentials: 'include'
                 }
@@ -80,7 +80,7 @@ function AdminCategory() {
             setError('');
 
             const response = await fetch(
-                `http://localhost:5000/api/category/${id}`,
+                `/api/category/${id}`,
                 {
                     method: 'PUT',
                     credentials: 'include',
@@ -116,7 +116,7 @@ function AdminCategory() {
             setError('');
 
             const response = await fetch(
-                'http://localhost:5000/api/category',
+                '/api/category',
                 {
                     method: 'POST',
                     credentials: 'include',
@@ -169,7 +169,7 @@ function AdminCategory() {
             setError('');
 
             const response = await fetch(
-                `http://localhost:5000/api/category/${editCategoryId}`,
+                `/api/category/${editCategoryId}`,
                 {
                     method: 'PUT',
                     credentials: 'include',
@@ -203,7 +203,7 @@ function AdminCategory() {
             setError('');
 
             const response = await fetch(
-                `http://localhost:5000/api/category/${deleteCategoryId}`,
+                `/api/category/${deleteCategoryId}`,
                 {
                     method: 'DELETE',
                     credentials: 'include'

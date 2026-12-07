@@ -6,7 +6,7 @@ import AdminNavbar from "../components/AdminNavbar";
 import "./AdminProducts.css";
 import { useNavigate,useSearchParams} from "react-router";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "/api";
 
 const emptyVariant = {
     size: "",

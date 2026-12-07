@@ -83,7 +83,7 @@ function MyOrders() {
                 });
 
                 const response = await fetch(
-                    `http://localhost:5000/api/orders/my-orders?${params.toString()}`,
+                    `/api/orders/my-orders?${params.toString()}`,
                     {
                         method: "GET",
                         credentials: "include"
