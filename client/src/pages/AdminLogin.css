@@ -163,6 +163,14 @@
   background: #1e40af;
 }
 
+.admin-login-error {
+  margin: 0 0 15px;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
 @media (max-width: 480px) {
   .admin-login-container {
     padding: 28px 22px;

@@ -138,7 +138,7 @@ export const getUsers = async (req, res, next) => {
     const [users, totalUsers, totalCustomers, blockedCustomers] =
       await Promise.all([
         User.find(filter)
-          .select('name email phone profileImage isBlocked isEmailVerified createdAt')
+          .select('name email phone profileImage isBlocked isEmailVerified createdAt addresses')
           .sort({ createdAt: -1, _id: -1 })
           .skip((page - 1) * limit)
           .limit(limit)

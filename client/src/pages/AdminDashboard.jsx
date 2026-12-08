@@ -509,7 +509,7 @@ function AdminDashboard() {
 
               <button
                 type="button"
-                onClick={() => navigate('/admin/users')}
+                onClick={() => navigate('/admin/customers')}
               >
                 Manage Users
               </button>

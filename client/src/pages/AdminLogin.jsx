@@ -137,12 +137,7 @@ function AdminLogin() {
               {error}
             </p>
           )}
-
-          <label className="admin-remember">
-            <input type="checkbox" />
-            Remember this workstation session for 12 hours.
-          </label>
-
+          
           <button
             type="submit"
             className="admin-login-button"

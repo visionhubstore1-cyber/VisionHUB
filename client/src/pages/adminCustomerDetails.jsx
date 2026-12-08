@@ -211,7 +211,7 @@ function AdminCustomerDetails() {
 
                     <p>
                       {[
-                        address.streetAddress,
+                        address.addressLine,
                         address.city,
                         address.state,
                         address.pinCode,

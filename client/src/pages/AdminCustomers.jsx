@@ -33,6 +33,7 @@ function AdminCustomers() {
         );
 
         const result = await response.json();
+        console.log('Customer API data:', result.users);
 
         if (!response.ok) {
           throw new Error(result.message || 'Failed to load customers.');
