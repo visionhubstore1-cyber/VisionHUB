@@ -22,13 +22,30 @@ function OrderDetails() {
     const [cancelLoading, setCancelLoading] = useState(false);
     const [showCancelModal, setShowCancelModal] = useState(false);
     const [cancellationReason, setCancellationReason] = useState("");
-    const [cancelMessage, setCancelMessage] = useState("");
     const [selectedItem, setSelectedItem] = useState(null);
 
     const [returnLoading, setReturnLoading] = useState(false);
     const [showReturnModal, setShowReturnModal] = useState(false);
     const [returnReason, setReturnReason] = useState("");
-    const [returnMessage, setReturnMessage] = useState("");
+
+    const [actionMessage, setActionMessage] = useState(null);
+    const showActionMessage = (type, message, itemId) => {
+        setActionMessage({
+            type,
+            message,
+            itemId
+        });
+    };    
+
+        useEffect(() => {
+            if (!actionMessage) return;
+
+            const timer = setTimeout(() => {
+                setActionMessage(null);
+            }, 3000);
+
+            return () => clearTimeout(timer);
+        }, [actionMessage]);    
 
     useEffect(() => {
         const fetchOrderDetails = async () => {
@@ -93,100 +110,116 @@ function OrderDetails() {
         }
     };
 
-        const handleCancelOrder = async () => {
-            if (cancelLoading) return;
+    const handleCancelOrder = async () => {
+        if (cancelLoading) return;
 
-            if (!selectedItem) {
-                setCancelMessage("Please select a product to cancel");
-                return;
+        if (!selectedItem) {
+            showActionMessage("error", "Please select a product to cancel", null);
+            return;
+        }
+
+        const actionItemId = selectedItem._id;
+
+        try {
+            setCancelLoading(true);
+            setActionMessage(null);
+
+            const response = await fetch(
+                `/api/orders/my-orders/${id}/cancel`,
+                {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    body: JSON.stringify({
+                        itemId: selectedItem._id,
+                        cancellationReason
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Failed to cancel product");
             }
 
-            try {
-                setCancelLoading(true);
-                setCancelMessage("");
+            setOrder(data.order);
+            setShowCancelModal(false);
+            setSelectedItem(null);
+            setCancellationReason("");
 
-                const response = await fetch(
-                    `/api/orders/my-orders/${id}/cancel`,
-                    {
-                        method: "PUT",
-                        headers: { "Content-Type": "application/json" },
-                        credentials: "include",
-                        body: JSON.stringify({
-                            itemId: selectedItem._id,
-                            cancellationReason
-                        })
-                    }
-                );
+            showActionMessage("success", data.message, actionItemId);
 
-                const data = await response.json();
+        } catch (error) {
+            showActionMessage(
+                "error",
+                error.message || "Product cancellation failed",
+                actionItemId
+            );
+        } finally {
+            setCancelLoading(false);
+        }
+    };
 
-                if (!response.ok) {
-                    throw new Error(data.message || "Failed to cancel product");
+    const handleReturnOrder = async () => {
+        if (returnLoading) return;
+
+        if (!selectedItem) {
+            showActionMessage("error", "Please select a product to return", null);
+            return;
+        }
+
+        if (!returnReason.trim()) {
+            showActionMessage(
+                "error",
+                "Please enter a return reason", 
+                selectedItem._id
+            );
+            return;
+        }
+
+        const actionItemId = selectedItem._id;
+
+        try {
+            setReturnLoading(true);
+            setActionMessage(null);
+
+            const response = await fetch(
+                `/api/orders/my-orders/${id}/return`,
+                {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    body: JSON.stringify({
+                        itemId: selectedItem._id,
+                        reason: returnReason
+                    })
                 }
+            );
 
-                setOrder(data.order);
-                setShowCancelModal(false);
-                setSelectedItem(null);
-                setCancellationReason("");
-                setCancelMessage(data.message);
+            const data = await response.json();
 
-            } catch (error) {
-                setCancelMessage(error.message || "Product cancellation failed");
-            } finally {
-                setCancelLoading(false);
+            if (!response.ok) {
+                throw new Error(data.message || "Failed to submit return request");
             }
-        };
 
+            setOrder(data.order);
+            setShowReturnModal(false);
+            setSelectedItem(null);
+            setReturnReason("");
 
-            const handleReturnOrder = async () => {
-                if (returnLoading) return;
+            showActionMessage("success", data.message, actionItemId);
 
-                if (!selectedItem) {
-                    setReturnMessage("Please select a product to return");
-                    return;
-                }
-
-                if (!returnReason.trim()) {
-                    setReturnMessage("Please enter a return reason");
-                    return;
-                }
-
-                try {
-                    setReturnLoading(true);
-                    setReturnMessage("");
-
-                    const response = await fetch(
-                        `/api/orders/my-orders/${id}/return`,
-                        {
-                            method: "PUT",
-                            headers: { "Content-Type": "application/json" },
-                            credentials: "include",
-                            body: JSON.stringify({
-                                itemId: selectedItem._id,
-                                reason: returnReason
-                            })
-                        }
-                    );
-
-                    const data = await response.json();
-
-                    if (!response.ok) {
-                        throw new Error(data.message || "Failed to submit return request");
-                    }
-
-                    setOrder(data.order);
-                    setShowReturnModal(false);
-                    setSelectedItem(null);
-                    setReturnReason("");
-                    setReturnMessage(data.message);
-
-                } catch (error) {
-                    setReturnMessage(error.message || "Return request failed");
-                } finally {
-                    setReturnLoading(false);
-                }
-            };
-
+        } catch (error) {
+            showActionMessage(
+                "error",
+                error.message || "Return request failed",
+                actionItemId
+            );
+        } finally {
+            setReturnLoading(false);
+        }
+    };
 
     const handleLogout = async () => {
         const success = await logoutUser();
@@ -235,6 +268,20 @@ function OrderDetails() {
 
     return (
         <main className="profile-page">
+            {actionMessage && (
+                <div
+                    className={`action-toast ${
+                        actionMessage.type === "success"
+                            ? "action-toast-success"
+                            : "action-toast-error"
+                    }`}
+                >
+                    <span>
+                        {actionMessage.type === "success" ? "✓" : "!"}
+                    </span>
+                    <p>{actionMessage.message}</p>
+                </div>
+            )}            
             <Navbar user={user} />
 
             <div className="profile-container">
@@ -322,18 +369,22 @@ function OrderDetails() {
                                                 </div>
                                             )}
                                         </div>
-
-
-
                                         <div className="order-details-section">
                                             <div className="order-section-heading">
                                                 <h3>Ordered Products ({order.items.length})</h3>
                                             </div>
-
-
                                             <div className="order-details-products">
                                                 {order.items.map((item) => (
-                                                    <div className="order-details-product" key={item._id}>
+                                                        <div
+                                                            className={`order-details-product ${
+                                                                item.itemStatus === "Cancelled"
+                                                                    ? "order-details-product-cancelled"
+                                                                    : item.itemStatus === "Returned"
+                                                                        ? "order-details-product-returned"
+                                                                        : ""
+                                                            }`}
+                                                            key={item._id}
+                                                        >
                                                         <img
                                                             src={
                                                                 item.productImage
@@ -360,6 +411,13 @@ function OrderDetails() {
                                                                     {item.itemStatus}
                                                                 </span>
                                                             </div>
+
+                                                            {actionMessage?.type === "success" &&
+                                                                String(actionMessage.itemId) === String(item._id) && (
+                                                                    <p className="action-success-message">
+                                                                        {actionMessage.message}
+                                                                    </p>
+                                                            )}                                                            
 
                                                                 {item.returnRequest?.status &&
                                                                     item.returnRequest.status !== "Not Requested" && (
@@ -405,7 +463,6 @@ function OrderDetails() {
                                                                     onClick={() => {
                                                                         setSelectedItem(item);
                                                                         setCancellationReason("");
-                                                                        setCancelMessage("");
                                                                         setShowCancelModal(true);
                                                                     }}
                                                                 >
@@ -421,7 +478,6 @@ function OrderDetails() {
                                                                         onClick={() => {
                                                                             setSelectedItem(item);
                                                                             setReturnReason("");
-                                                                            setReturnMessage("");
                                                                             setShowReturnModal(true);
                                                                         }}
                                                                     >
@@ -531,8 +587,7 @@ function OrderDetails() {
                                         </div>
 
                                         {invoiceMessage && <p className="invoice-error">{invoiceMessage}</p>}
-                                        {cancelMessage && !showCancelModal && <p className="cancel-error">{cancelMessage}</p>}
-                                        {returnMessage && !showReturnModal && <p className="return-error">{returnMessage}</p>}
+                                
                                     </div>
                                 </div>
 
@@ -558,8 +613,11 @@ function OrderDetails() {
                                                     rows={3}
                                                 />
 
-                                                {cancelMessage && (
-                                                    <p className="cancel-error">{cancelMessage}</p>
+                                                {actionMessage?.type === "error" &&
+                                                    String(actionMessage.itemId) === String(selectedItem?._id) && (
+                                                        <p className="action-error-message">
+                                                            {actionMessage.message}
+                                                        </p>
                                                 )}
 
                                                 <div className="cancel-modal-actions">
@@ -608,10 +666,12 @@ function OrderDetails() {
                                                     rows={4}
                                                 />
 
-                                                {returnMessage && (
-                                                    <p className="return-error">{returnMessage}</p>
-                                                )}
-
+                                                    {actionMessage?.type === "error" &&
+                                                        String(actionMessage.itemId) === String(selectedItem?._id) && (
+                                                            <p className="action-error-message">
+                                                                {actionMessage.message}
+                                                            </p>
+                                                    )}
                                                 <div className="cancel-modal-actions">
                                                     <button
                                                         type="button"
