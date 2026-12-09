@@ -62,8 +62,12 @@ export const addToWishlist = async (req, res, next) => {
 export const getWishlist = async (req, res, next) => {
     try {
         const wishlist = await Wishlist.findOne({
-            userId: req.user._id
-        }).populate("products", "name description images variants");
+            userId: req.user._id,
+        }).populate({
+            path:"products",
+            select:"name description images varient",
+            match:{isDeleted:false}
+        });
 
         return res.status(200).json({
             wishlist

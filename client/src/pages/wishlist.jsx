@@ -72,8 +72,8 @@ function Wishlist() {
                     <p>Your wishlist is empty</p>
                 ) : (
                     <div className="wishlist-grid">
-                        {wishlistProducts.map((product) => {
-                            const activeVariants = product.variants.filter(
+                        {wishlistProducts.filter(Boolean).map((product) => {
+                            const activeVariants =( product.variants|| []).filter(
                                 (variant) =>
                                     variant.isActive && variant.stock > 0
                             );
