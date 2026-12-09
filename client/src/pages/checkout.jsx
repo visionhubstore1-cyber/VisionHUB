@@ -931,6 +931,7 @@ function Checkout() {
                                     ? "Place Order"
                                     : "Proceed to Pay"}
                         </button>
+                        
 
                         {message && (
                             <p

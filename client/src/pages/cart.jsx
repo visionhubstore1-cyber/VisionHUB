@@ -161,7 +161,10 @@ function Cart() {
                     <div className="cart-layout">
                         <div className="cart-items">
                             {cart.map(item => (
-                                <div className="cart-item" key={item.variantId}>
+                                    <div
+                                        className={`cart-item ${!item.isAvailable ? "cart-item-unavailable" : ""}`}
+                                        key={item.variantId}
+                                    >
                                     <img
                                         src={
                                             item.image
@@ -174,6 +177,11 @@ function Cart() {
                                     />
                                     <div className="cart-item-details">
                                         <h3>{item.name}</h3>
+                                        {!item.isAvailable && (
+                                            <p className="cart-error">
+                                                This product is currently unavailable.
+                                            </p>
+                                        )}                                        
 
                                         <div className="cart-item-price">
                                             <span>
@@ -263,7 +271,9 @@ function Cart() {
                             >
                                 Proceed to Checkout
                             </button>
-                        </div>
+                            
+                
+                       </div>
                     </div>
                 )}
             </div>
