@@ -283,7 +283,6 @@ export const getProducts = async (req, res, next) => {
     try {
         const page = Math.max(Number.parseInt(req.query.page, 10) || 1, 1);
         const limit = Math.max(Number.parseInt(req.query.limit,10)|| 6,1)
-        console.log("Page:", page, "Limit:", limit);
 
         const search = req.query.search?.trim() || '';
         const sort = req.query.sort || 'latest';
@@ -292,7 +291,7 @@ export const getProducts = async (req, res, next) => {
         const minPrice = Number(req.query.minPrice);
         const maxPrice = Number(req.query.maxPrice);
 
-        const filter = { isDeleted: false ,}; 
+        const filter = { isDeleted: false }; 
 
         const isCustomer = !req.user || req.user.role === "user";
       ;
@@ -353,7 +352,7 @@ export const getProducts = async (req, res, next) => {
                 ...(categoryId?{$eq:categoryId}:{}),
                 $in: await Category.find({
                     status:'Active',
-                    isDeleted:false
+                    isDeleted:false 
                 }).distinct('_id')
             }
             variantFilter.isActive = true;
