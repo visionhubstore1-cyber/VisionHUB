@@ -46,7 +46,7 @@ function CartProvider({ children }) {
     };
 
     const addToWishlist = async (productId) => {
-        try {
+   
             const response = await fetch("/api/wishlist/add", {
                 method: "POST",
                 headers: {
@@ -58,15 +58,14 @@ function CartProvider({ children }) {
 
             const data = await response.json();
 
-            if (response.ok) {
-                await fetchWishlist();
+            if(!response.ok){
+                throw new Error(data.message)
             }
 
+            
+            await fetchWishlist();
             return data;
-        } catch (error) {
-            console.log(error);
-            return { message: "Something went wrong" };
-        }
+      
     };
 
     const removeFromWishlist = async (productId) => {

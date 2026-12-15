@@ -988,8 +988,6 @@ export const updateOrderStatus = async (req, res, next) => {
         }
     }
 };
-
-
 export const cancelOrder = async (req, res, next) => {
     let session;
 
@@ -1287,8 +1285,6 @@ export const cancelOrder = async (req, res, next) => {
         }
     }
 };
-
-
 export const requestOrderReturn = async (req, res, next) => {
     try {
         const { id } = req.params;
@@ -1357,9 +1353,6 @@ export const requestOrderReturn = async (req, res, next) => {
         next(error);
     }
 };
-
-
-
 export const getAllReturnRequests = async (req, res, next) => {
     try {
         const page = Math.max(parseInt(req.query.page) || 1, 1);
@@ -1434,8 +1427,6 @@ export const getAllReturnRequests = async (req, res, next) => {
         next(error);
     }
 };
-
-
 export const updateReturnStatus = async (req, res, next) => {
     let session;
 

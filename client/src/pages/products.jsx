@@ -290,11 +290,9 @@ function Products() {
                     }
                 }
             } catch (error) {
-                console.error(error);
-
                 setNotification({
                     type: "error",
-                    message: "Something went wrong. Please try again."
+                    message:error.message ||   "Something went wrong. Please try again."
                 });
             }
         };
