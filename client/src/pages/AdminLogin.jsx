@@ -101,10 +101,6 @@ function AdminLogin() {
               <label htmlFor="adminPassword">
                 Portal Master Password
               </label>
-
-              <button type="button">
-                Forgot Admin Password?
-              </button>
             </div>
 
             <div className="admin-password-input">
